@@ -8,9 +8,10 @@
       "matchDepNames": [
         "python"
       ],
-      "description": "One PR for every Python pin, so they cannot move independently",
+      "description": "One PR for every Python pin, so they cannot move independently Cap below 3.15 until pydantic-core ships cp315 wheels (PyO3 caps at 3.14).",
       "groupName": "python",
-      "separateMinorPatch": false
+      "separateMinorPatch": false,
+      "allowedVersions": "<3.15"
     },
     {
       "matchPackageNames": [
