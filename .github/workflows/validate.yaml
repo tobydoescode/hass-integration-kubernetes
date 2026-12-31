@@ -1,17 +1,14 @@
 name: HACS Validation
+
 on:
   push:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
+  # The HACS and hassfest checks live in the shared workflow.
   validate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - name: HACS validation
-        uses: hacs/action@main
-        with:
-          category: integration
-      - name: Hassfest validation
-        uses: home-assistant/actions/hassfest@master
+    uses: tobydoescode/pipeline-config/.github/workflows/hass-integration-validate.yml@v0.1.0
