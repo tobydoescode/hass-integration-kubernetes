@@ -11,4 +11,4 @@ permissions:
 jobs:
   # The HACS and hassfest checks live in the shared workflow.
   validate:
-    uses: tobydoescode/pipeline-config/.github/workflows/hass-integration-validate.yml@v0.1.0
+    uses: tobydoescode/pipeline-config/.github/workflows/hass-integration-validate.yml@v0.2.0

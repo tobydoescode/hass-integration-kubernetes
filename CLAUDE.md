@@ -27,3 +27,7 @@ Home Assistant custom integration (HACS-compatible) that exposes Kubernetes Depl
 - Polling default: 30s, configurable 10-600s
 - Tests mock `kubernetes.config.new_client_from_config_dict` and `kubernetes.client.AppsV1Api` directly (coordinator uses lazy imports)
 - Tests use `coordinator.async_refresh()` not `async_config_entry_first_refresh()` (avoids config entry state checks)
+
+## Versioning
+
+Do not edit a version by hand. On every push to `main`, once CI passes, the `release` job in the CI workflow runs the shared semantic-release workflow from [tobydoescode/pipeline-config](https://github.com/tobydoescode/pipeline-config). It reads the Conventional Commit messages since the last tag (`fix:` patch, `feat:` minor, `!` or `BREAKING CHANGE:` major, anything else no release), writes the new version into `custom_components/kubernetes/manifest.json`, commits that as `chore(release): x.y.z [skip ci]`, and tags the commit `vx.y.z` with a GitHub release. So `main` gains a commit after each release: pull before working. The `version` in `pyproject.toml` is a fixed `0.0.0` placeholder, because this is not a published Python package.
