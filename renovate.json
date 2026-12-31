@@ -1,17 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
+    "config:recommended",
+    "github>tobydoescode/renovate-config//presets/python#v0.1.0"
   ],
   "packageRules": [
-    {
-      "matchDepNames": [
-        "python"
-      ],
-      "description": "One PR for every Python pin, so they cannot move independently",
-      "groupName": "python",
-      "separateMinorPatch": false
-    },
     {
       "matchPackageNames": [
         "kubernetes"
@@ -27,21 +20,6 @@
         "pytest*",
         "ruff"
       ]
-    }
-  ],
-  "customManagers": [
-    {
-      "customType": "regex",
-      "description": "Track requires-python, which no built-in manager updates, so it moves with .python-version instead of silently drifting behind it",
-      "managerFilePatterns": [
-        "/^pyproject\\.toml$/"
-      ],
-      "matchStrings": [
-        "requires-python\\s*=\\s*\"[^\"]*?(?<currentValue>\\d+\\.\\d+)\""
-      ],
-      "depNameTemplate": "python",
-      "datasourceTemplate": "docker",
-      "versioningTemplate": "docker"
     }
   ]
 }
