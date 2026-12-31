@@ -4,6 +4,12 @@
     "config:recommended",
     "github>tobydoescode/renovate-config//presets/python#v0.3.1"
   ],
+  "pre-commit": {
+    "enabled": true
+  },
+  "gitIgnoredAuthors": [
+    "41898282+github-actions[bot]@users.noreply.github.com"
+  ],
   "packageRules": [
     {
       "matchPackageNames": [
